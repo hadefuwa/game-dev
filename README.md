@@ -1,6 +1,15 @@
 # game-dev
 
-Notes on game design, game feel, visuals and retention, condensed from posts on X. Each file is in different wording from the original, links back to it and includes prompts you can paste into an AI agent.
+A small knowledge base on game design, game feel, visuals and retention, written so that you can hand it to an AI coding agent while building a game.
+
+"Make the combat feel better" leaves an AI guessing. "Add 60 ms of hit stop, scaled by damage, following `combat-feel.md`" gives it something it can build and you can check.
+
+- [Contents](#contents)
+- [Set up your AI agent](#set-up-your-ai-agent)
+- [The workflow](#the-workflow)
+- [Prompts to copy](#prompts-to-copy)
+- [Where the notes disagree](#where-the-notes-disagree)
+- [What the AI can't judge](#what-the-ai-cant-judge)
 
 ## Contents
 
@@ -28,13 +37,106 @@ Notes on game design, game feel, visuals and retention, condensed from posts on 
 | [10 player retention hooks](player-retention-hooks.md) | Reasons for players to come back | [@leolee_log](https://x.com/leolee_log/status/2138731920565702669) |
 | [20 product psychology principles](product-psychology-principles.md) | Behaviour principles for products, not only games | [@Abdraza33602160](https://x.com/Abdraza33602160/status/2138402020180582413) |
 
-## Where to start
+## Set up your AI agent
 
-1. **Planning a game:** index its systems with [game design on one page](game-design-one-pagers.md).
-2. **It plays flat:** work through [game feel](game-feel-tricks.md), then [combat feel](combat-feel.md).
-3. **It looks cheap:** start with [the 12 polish fixes](ai-games-look-cheap.md).
-4. **Players don't return:** pick a few [retention hooks](player-retention-hooks.md).
+**1. Put the notes where the agent can read them.** If your game is a git repository, run this in its root:
+
+```bash
+git submodule add https://github.com/hadefuwa/game-dev docs/game-dev
+```
+
+If you use a chat window instead of a coding agent, attach or paste only the file you need.
+
+**2. Tell the agent when to use them.** Add this to your game's `CLAUDE.md`, `AGENTS.md` or whichever instruction file your agent reads:
+
+```markdown
+## Game design notes
+Reference notes live in docs/game-dev/. Read docs/game-dev/README.md first,
+then only the files that match the task.
+
+- Name the file and card you are applying before you change anything.
+- Make one change at a time, so I can test it.
+- Put timings, strengths and odds in one config file, not scattered in code.
+- Treat the numbers in the notes as starting points, not facts.
+- Don't add a feature just because a note describes it.
+- Tell me what I need to check by playing the game.
+```
+
+## The workflow
+
+| Step | Ask the AI to | Notes to use |
+|---|---|---|
+| 1. Map | List your game's systems and wait for you to choose some | [One-pagers](game-design-one-pagers.md) |
+| 2. Design | Draw the chosen systems and flag missing rules | [One-pagers](game-design-one-pagers.md) |
+| 3. Feel | Audit one core action, then improve it | [Game feel](game-feel-tricks.md), [combat](combat-feel.md) |
+| 4. Look | Audit style, colour, fonts and lighting | [Polish](ai-games-look-cheap.md), [3D](3d-visual-prompts.md), [realism](realistic-3d-scenes.md) |
+| 5. Return | Pick no more than three hooks that suit the game | [Retention](player-retention-hooks.md), [psychology](product-psychology-principles.md) |
+| 6. Test | Turn your playtest notes into the smallest fix | [One-pagers, lesson 18](game-design-one-pagers.md#18-test-the-page-without-narrating-it) |
+
+Get the core action feeling good before working on retention. A reason to come back does little for a game that isn't fun yet.
+
+## Prompts to copy
+
+**Find the gaps in your design**
+```text
+Read docs/game-dev/game-design-one-pagers.md. Index my game's systems by ID,
+rule, inputs, outputs and open questions. Don't draw anything yet. Ask which
+IDs I want, then wait.
+```
+
+**Audit the game feel**
+```text
+Read docs/game-dev/game-feel-tricks.md and combat-feel.md. For my main attack,
+make a table: effect, do we have it, current value, suggested value, file to
+change. Don't edit code until I pick the rows.
+```
+
+**Add one effect properly**
+```text
+Add hit stop from docs/game-dev/combat-feel.md. Put the duration in the config
+file with an on/off switch, so I can compare. Tell me how to test it.
+```
+
+**Stop it looking cheap**
+```text
+Read docs/game-dev/ai-games-look-cheap.md. Take screenshots of every screen,
+score each against the 12 cards and list the five worst problems. Fix nothing
+yet.
+```
+
+**Light a 3D scene**
+```text
+Read docs/game-dev/3d-visual-prompts.md and realistic-3d-scenes.md. For this
+scene, suggest three changes, with their performance cost on my target device.
+Make them one at a time, with before and after screenshots.
+```
+
+**Think about retention**
+```text
+Read docs/game-dev/player-retention-hooks.md. Pick up to three hooks that fit
+this game. For each, say why, what it would take to build and how it could
+annoy players. Wait for my choice.
+```
+
+## Where the notes disagree
+
+The files come from different authors. Choose one value, keep it in your config and tune it by playing.
+
+| Setting | [Game feel](game-feel-tricks.md) | [Combat feel](combat-feel.md) |
+|---|---|---|
+| Hit stop | 3 to 6 frames (50 to 100 ms at 60 fps) | 30 to 90 ms |
+| Screen shake fade | Within 0.5 s | 150 ms |
+| Attack wind-up | Enemy 0.3 to 0.8 s, player under 0.1 s | 80 to 120 ms, plus a 300 ms cue before big enemy attacks |
+| Critical damage numbers | Red | Gold (red is kept for damage to the player) |
+
+## What the AI can't judge
+
+- **Feel and fun.** An agent can set a timing but can't feel it. Play each change with it on and off.
+- **Real players.** Watch someone new play without explaining anything.
+- **Performance.** Check effects such as particles, fog and blur on the slowest device you support.
+- **Comfort.** Offer switches for screen shake, flashes and motion blur.
+- **Player trust.** Limited-time events, random drops and streaks can feel manipulative. Check the rules of your store and audience, especially if children play.
 
 ## A note on accuracy
 
-The numbers, statistics and game examples are the original authors' claims and have not been checked. Treat timings as starting points and tune them in playtests.
+These are condensed notes in different wording from the original posts. Their numbers, statistics and game examples are the authors' claims and have not been checked.
