@@ -20,6 +20,7 @@ Notes on game design, game feel, visuals and retention, condensed from posts on 
 |---|---|---|
 | [Stop AI games looking cheap](ai-games-look-cheap.md) | 12 fixes for style, colour, fonts, sound and first-time experience | [@leolee_log](https://x.com/leolee_log/status/2138579163963633759) |
 | [3D visual prompts](3d-visual-prompts.md) | Lighting, depth and material tricks for 3D scenes | [@leolee_log](https://x.com/leolee_log/status/2138494356038250517) |
+| [Realistic 3D scenes](realistic-3d-scenes.md) | Skin, shop windows, weathered walls and patterned sunlight | [@Cardgames](https://x.com/Cardgames/status/2138453285317083631) |
 
 ### Retention and product
 | File | What's in it | Source |
