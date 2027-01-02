@@ -26,6 +26,7 @@ A small knowledge base on game design, game feel, visuals and retention, written
 | [12 combat feel parameters](combat-feel.md) | Timings for hits, knockback, sound, enemy tells and kill confirms | [@leolee_log](https://x.com/leolee_log/status/2138710512137597047) |
 | [36 ways to put emotion in the controls](emotion-in-controls.md) | Making actions express grief, mastery, suspense and more | [@1DavidNorman](https://x.com/1DavidNorman/status/2139138691150889448) |
 | [8 engineering techniques](engineering-techniques.md) | Pooling, fixed timestep, camera follow, spatial partitioning, state machines | [@wojakcodes](https://x.com/wojakcodes/status/2139006227896291672) |
+| [20 smart enemy tricks](smart-enemy-tricks.md) | Fair attacks, flanking, suspicion, morale and enemies that adapt | [@Legrainx](https://x.com/Legrainx/status/2139043991522082892) |
 
 ### Look and polish
 | File | What's in it | Source |
@@ -73,7 +74,7 @@ then only the files that match the task.
 |---|---|---|
 | 1. Map | List your game's systems and wait for you to choose some | [One-pagers](game-design-one-pagers.md) |
 | 2. Design | Draw the chosen systems and flag missing rules | [One-pagers](game-design-one-pagers.md), [five systems](systems-checklist.md) |
-| 3. Feel | Fix the foundations, then improve one core action | [Engineering](engineering-techniques.md), [game feel](game-feel-tricks.md), [combat](combat-feel.md), [emotion](emotion-in-controls.md) |
+| 3. Feel | Fix the foundations, then improve one core action | [Engineering](engineering-techniques.md), [game feel](game-feel-tricks.md), [combat](combat-feel.md), [emotion](emotion-in-controls.md), [enemies](smart-enemy-tricks.md) |
 | 4. Look | Audit style, colour, fonts and lighting | [Polish](ai-games-look-cheap.md), [3D](3d-visual-prompts.md), [realism](realistic-3d-scenes.md), [visual tricks](visual-tricks-ai-games.md), [camera](camera-tricks.md) |
 | 5. Return | Pick no more than three hooks that suit the game | [Retention](player-retention-hooks.md), [psychology](product-psychology-principles.md) |
 | 6. Test | Turn your playtest notes into the smallest fix | [One-pagers, lesson 18](game-design-one-pagers.md#18-test-the-page-without-narrating-it) |
