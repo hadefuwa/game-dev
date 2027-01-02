@@ -17,12 +17,15 @@ A small knowledge base on game design, game feel, visuals and retention, written
 | File | What's in it | Source |
 |---|---|---|
 | [Game design on one page](game-design-one-pagers.md) | System index plus 18 one-page design lessons: progression, maps, economy, rules, playtesting | [@1DavidNorman](https://x.com/1DavidNorman/status/2138721824376512559) |
+| [Five systems to check](systems-checklist.md) | Core loop, daily loop, economy, progression and stuck players | [@leolee_log](https://x.com/leolee_log/status/2139064203847831914) |
 
 ### Game feel and combat
 | File | What's in it | Source |
 |---|---|---|
 | [12 game feel tricks](game-feel-tricks.md) | Hit stop, screen shake, coyote time, input buffering and more | [@boilerplatedev](https://x.com/boilerplatedev/status/2138417351036985623) |
 | [12 combat feel parameters](combat-feel.md) | Timings for hits, knockback, sound, enemy tells and kill confirms | [@leolee_log](https://x.com/leolee_log/status/2138710512137597047) |
+| [36 ways to put emotion in the controls](emotion-in-controls.md) | Making actions express grief, mastery, suspense and more | [@1DavidNorman](https://x.com/1DavidNorman/status/2139138691150889448) |
+| [8 engineering techniques](engineering-techniques.md) | Pooling, fixed timestep, camera follow, spatial partitioning, state machines | [@wojakcodes](https://x.com/wojakcodes/status/2139006227896291672) |
 
 ### Look and polish
 | File | What's in it | Source |
@@ -30,6 +33,8 @@ A small knowledge base on game design, game feel, visuals and retention, written
 | [Stop AI games looking cheap](ai-games-look-cheap.md) | 12 fixes for style, colour, fonts, sound and first-time experience | [@leolee_log](https://x.com/leolee_log/status/2138579163963633759) |
 | [3D visual prompts](3d-visual-prompts.md) | Lighting, depth and material tricks for 3D scenes | [@leolee_log](https://x.com/leolee_log/status/2138494356038250517) |
 | [Realistic 3D scenes](realistic-3d-scenes.md) | Skin, shop windows, weathered walls and patterned sunlight | [@Cardgames](https://x.com/Cardgames/status/2138453285317083631) |
+| [20 visual tricks](visual-tricks-ai-games.md) | Colour, fog, weather, speed, interface and hit effects | [@ericdjav](https://x.com/ericdjav/status/2138976034402062694) |
+| [20 camera tricks](camera-tricks.md) | Framing for cutscenes, trailers and in-game cameras | [@0xclayo](https://x.com/0xclayo/status/2139119777423708246) |
 
 ### Retention and product
 | File | What's in it | Source |
@@ -67,9 +72,9 @@ then only the files that match the task.
 | Step | Ask the AI to | Notes to use |
 |---|---|---|
 | 1. Map | List your game's systems and wait for you to choose some | [One-pagers](game-design-one-pagers.md) |
-| 2. Design | Draw the chosen systems and flag missing rules | [One-pagers](game-design-one-pagers.md) |
-| 3. Feel | Audit one core action, then improve it | [Game feel](game-feel-tricks.md), [combat](combat-feel.md) |
-| 4. Look | Audit style, colour, fonts and lighting | [Polish](ai-games-look-cheap.md), [3D](3d-visual-prompts.md), [realism](realistic-3d-scenes.md) |
+| 2. Design | Draw the chosen systems and flag missing rules | [One-pagers](game-design-one-pagers.md), [five systems](systems-checklist.md) |
+| 3. Feel | Fix the foundations, then improve one core action | [Engineering](engineering-techniques.md), [game feel](game-feel-tricks.md), [combat](combat-feel.md), [emotion](emotion-in-controls.md) |
+| 4. Look | Audit style, colour, fonts and lighting | [Polish](ai-games-look-cheap.md), [3D](3d-visual-prompts.md), [realism](realistic-3d-scenes.md), [visual tricks](visual-tricks-ai-games.md), [camera](camera-tricks.md) |
 | 5. Return | Pick no more than three hooks that suit the game | [Retention](player-retention-hooks.md), [psychology](product-psychology-principles.md) |
 | 6. Test | Turn your playtest notes into the smallest fix | [One-pagers, lesson 18](game-design-one-pagers.md#18-test-the-page-without-narrating-it) |
 
@@ -118,6 +123,20 @@ this game. For each, say why, what it would take to build and how it could
 annoy players. Wait for my choice.
 ```
 
+**Check the five core systems**
+```text
+Read docs/game-dev/systems-checklist.md. Check my game against one system at a
+time, starting with the core loop. For each finding, name the file or value that
+shows it, then suggest a fix.
+```
+
+**Give an action some emotion**
+```text
+Read docs/game-dev/emotion-in-controls.md. The moment I describe should feel a
+certain way. Suggest two entries that fit, the smallest prototype of each and
+the playtest question. Wait for my choice.
+```
+
 ## Where the notes disagree
 
 The files come from different authors. Choose one value, keep it in your config and tune it by playing.
@@ -125,9 +144,10 @@ The files come from different authors. Choose one value, keep it in your config 
 | Setting | [Game feel](game-feel-tricks.md) | [Combat feel](combat-feel.md) |
 |---|---|---|
 | Hit stop | 3 to 6 frames (50 to 100 ms at 60 fps) | 30 to 90 ms |
-| Screen shake fade | Within 0.5 s | 150 ms |
+| Screen shake fade | Within 0.5 s | 150 ms ([engineering](engineering-techniques.md) says 100 to 300 ms) |
 | Attack wind-up | Enemy 0.3 to 0.8 s, player under 0.1 s | 80 to 120 ms, plus a 300 ms cue before big enemy attacks |
 | Critical damage numbers | Red | Gold (red is kept for damage to the player) |
+| Sound pitch variation | About 5% | 5% ([engineering](engineering-techniques.md) says up to 10%) |
 
 ## What the AI can't judge
 
